@@ -1,0 +1,70 @@
+ abstract class Character{
+    int health;
+    int attackPower;
+    String name;
+
+    Character(String name,int health,int attackPower){
+        this.name=name;
+        this.health=health;
+        this.attackPower=attackPower;
+    }
+
+    abstract void specialAbility();
+
+    void attack(Character c){
+        c.health = c.health - this.attackPower;
+    }
+}
+
+class Warrior extends Character{
+
+    Warrior(String name,int health,int attackPower){
+        super(name,health,attackPower);
+    }
+
+    void specialAbility(){
+        attackPower = attackPower * 2;
+    }
+}
+
+class Mage extends Character{
+
+    Mage(String name,int health,int attackPower){
+        super(name,health,attackPower);
+    }
+
+    void specialAbility(){
+        attackPower = attackPower + 20;
+    }
+}
+
+class Archer extends Character{
+
+    Archer(String name,int health,int attackPower){
+        super(name,health,attackPower);
+    }
+
+    void specialAbility(){
+        attackPower = attackPower + 15;
+    }
+}
+
+class Game{
+    public static void main(String[] args){
+        Character c1 = new Warrior("Ali",100,30);
+        Character c2 = new Mage("Ahmed",80,25);
+        Character c3 = new Archer("Sara",90,20);
+
+        c1.specialAbility();
+        c2.specialAbility();
+        c3.specialAbility();
+
+        c1.attack(c2);
+        c2.attack(c3);
+        c3.attack(c1);
+
+        System.out.println(c1.name + " " + c1.health);
+        System.out.println(c2.name + " " + c2.health);
+        System.out.println(c3.name + " " + c3.health);
+    }
+}

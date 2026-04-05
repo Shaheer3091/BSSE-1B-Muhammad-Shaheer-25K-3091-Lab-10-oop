@@ -1,0 +1,70 @@
+abstract class Vehicle{
+    String make;
+    String model;
+    int year;
+
+    Vehicle(String make,String model,int year){
+        this.make=make;
+        this.model=model;
+        this.year=year;
+    }
+
+    abstract double getSalePrice();
+}
+
+class Car extends Vehicle{
+    double basePrice;
+
+    Car(String make,String model,int year,double basePrice){
+        super(make,model,year);
+        this.basePrice=basePrice;
+    }
+
+    double getSalePrice(){
+        int currentYear = 2026;
+        int age = currentYear - year;
+
+        if(age < 3){
+            return basePrice * 1.2;
+        }
+        else if(age >= 3 && age <= 10){
+            return basePrice * 0.9;
+        }
+        else{
+            return basePrice * 0.5;
+        }
+    }
+}
+
+class Truck extends Vehicle{
+    double basePrice;
+    double weight;
+
+    Truck(String make,String model,int year,double basePrice,double weight){
+        super(make,model,year);
+        this.basePrice=basePrice;
+        this.weight=weight;
+    }
+
+    double getSalePrice(){
+        if(weight < 2){
+            return basePrice + 5000;
+        }
+        else if(weight >= 2 && weight <= 5){
+            return basePrice + 10000;
+        }
+        else{
+            return basePrice + 20000;
+        }
+    }
+}
+
+class Main{
+    public static void main(String[] args){
+        Vehicle v1 = new Car("Toyota","Corolla",2022,2000000);
+        Vehicle v2 = new Truck("Isuzu","DMax",2018,3000000,3);
+
+        System.out.println(v1.getSalePrice());
+        System.out.println(v2.getSalePrice());
+    }
+}
